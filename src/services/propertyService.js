@@ -12,6 +12,7 @@ function buildPropertyData(data) {
     pricePerNight: Number(data.pricePerNight),
     capacity: Number(data.capacity),
     category: data.category,
+    imageUrl: data.imageUrl ? data.imageUrl.trim() : '',
   };
 }
 

@@ -7,6 +7,7 @@ const propertySchema = new mongoose.Schema(
     address: { type: String, required: true, trim: true },
     pricePerNight: { type: Number, required: true, min: 1 },
     capacity: { type: Number, required: true, min: 1 },
+    imageUrl: { type: String, trim: true, default: '' },
     category: { type: mongoose.Schema.Types.ObjectId, ref: 'Category', required: true },
     owner: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   },

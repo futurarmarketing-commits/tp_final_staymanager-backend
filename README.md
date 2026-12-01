@@ -56,7 +56,7 @@ Los controllers no usan `try/catch`: en Express 5, si una función `async` lanza
 | --- | --- | --- |
 | **User** | name, email, password (hash), isVerified, verificationToken, verificationTokenExpires | Un usuario puede tener muchas propiedades y reservas |
 | **Category** | name (único), description | Una categoría tiene muchas propiedades |
-| **Property** | title, description, address, pricePerNight, capacity, category, owner | `category` → Category, `owner` → User |
+| **Property** | title, description, address, pricePerNight, capacity, imageUrl (opcional), category, owner | `category` → Category, `owner` → User |
 | **Reservation** | property, user, checkIn, checkOut, guests, status (`confirmed` / `cancelled`) | `property` → Property, `user` → User |
 
 Las relaciones usan referencias (`ObjectId` + `ref`) y se resuelven con `populate`. Del dueño de una propiedad y del autor de una reserva solo se devuelve el nombre.
@@ -202,13 +202,14 @@ Body:
   "address": "Villa La Angostura, Neuquén",
   "pricePerNight": 85000,
   "capacity": 4,
+  "imageUrl": "https://ejemplo.com/foto-cabana.jpg",
   "category": "ID_DE_LA_CATEGORIA"
 }
 ```
 
 Las propiedades se devuelven con `category` (`_id`, `name`) y `owner` (`_id`, `name`) poblados. El dueño se toma del token, nunca del body.
 
-Reglas: título de 3 a 100 caracteres, descripción obligatoria (máximo 1000), dirección obligatoria, precio mayor a 0, capacidad entera mayor a 0 y una categoría existente. Si otro usuario intenta editar o eliminar, responde `403`.
+Reglas: título de 3 a 100 caracteres, descripción obligatoria (máximo 1000), dirección obligatoria, precio mayor a 0, capacidad entera mayor a 0 y una categoría existente. `imageUrl` es opcional; si se envía, tiene que ser una URL que empiece con `http://` o `https://` (se guarda la dirección de la imagen, no el archivo). Si otro usuario intenta editar o eliminar, responde `403`.
 
 ### Reservas — `/api/reservations` (todas 🔒)
 

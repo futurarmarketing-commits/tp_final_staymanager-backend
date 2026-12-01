@@ -29,3 +29,8 @@ export function isValidDate(value) {
   const date = new Date(value);
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
 }
+
+// Solo se aceptan direcciones web (http o https) para las imágenes
+export function isValidImageUrl(value) {
+  return typeof value === 'string' && value.length <= 500 && /^https?:\/\/\S+$/.test(value.trim());
+}

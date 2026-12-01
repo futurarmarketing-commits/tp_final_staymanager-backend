@@ -2,7 +2,7 @@ import { Reservation } from '../models/Reservation.js';
 
 function withRelations(query) {
   return query
-    .populate('property', 'title address pricePerNight capacity owner')
+    .populate('property', 'title address pricePerNight capacity owner imageUrl')
     .populate('user', 'name');
 }
 

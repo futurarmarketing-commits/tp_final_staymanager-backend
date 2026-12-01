@@ -1,6 +1,6 @@
 {
   "info": {
-    "_postman_id": "234834d9-269d-404f-bf47-79d8b06bded3",
+    "_postman_id": "9fecef04-e7fc-4c13-b46b-8b43d2c0c9ff",
     "name": "StayManager API",
     "description": "Endpoints de la API de StayManager. Ejecutá Login para guardar el token; las rutas protegidas lo usan automáticamente.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
@@ -381,7 +381,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Cabaña del Lago\",\n  \"description\": \"Cabaña para 4 personas con vista al lago.\",\n  \"address\": \"Villa La Angostura, Neuquén\",\n  \"pricePerNight\": 85000,\n  \"capacity\": 4,\n  \"category\": \"{{categoryId}}\"\n}",
+              "raw": "{\n  \"title\": \"Cabaña del Lago\",\n  \"description\": \"Cabaña para 4 personas con vista al lago.\",\n  \"address\": \"Villa La Angostura, Neuquén\",\n  \"pricePerNight\": 85000,\n  \"capacity\": 4,\n  \"imageUrl\": \"https://ejemplo.com/foto-cabana.jpg\",\n  \"category\": \"{{categoryId}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -445,7 +445,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Cabaña del Lago\",\n  \"description\": \"Cabaña para 4 personas con vista al lago.\",\n  \"address\": \"Villa La Angostura, Neuquén\",\n  \"pricePerNight\": 90000,\n  \"capacity\": 4,\n  \"category\": \"{{categoryId}}\"\n}",
+              "raw": "{\n  \"title\": \"Cabaña del Lago\",\n  \"description\": \"Cabaña para 4 personas con vista al lago.\",\n  \"address\": \"Villa La Angostura, Neuquén\",\n  \"pricePerNight\": 90000,\n  \"capacity\": 4,\n  \"imageUrl\": \"https://ejemplo.com/foto-cabana.jpg\",\n  \"category\": \"{{categoryId}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"

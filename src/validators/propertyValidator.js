@@ -1,4 +1,10 @@
-import { isNonEmptyString, isPositiveNumber, isPositiveInteger, isValidId } from './helpers.js';
+import {
+  isNonEmptyString,
+  isPositiveNumber,
+  isPositiveInteger,
+  isValidId,
+  isValidImageUrl,
+} from './helpers.js';
 
 export function validateProperty(data) {
   const errors = [];
@@ -20,6 +26,10 @@ export function validateProperty(data) {
   }
   if (!isValidId(data.category)) {
     errors.push('Tenés que seleccionar una categoría válida');
+  }
+  // La foto es opcional, pero si se envía tiene que ser una URL válida
+  if (data.imageUrl && !isValidImageUrl(data.imageUrl)) {
+    errors.push('La URL de la imagen tiene que empezar con http:// o https://');
   }
 
   return errors;
