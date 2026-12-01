@@ -4,8 +4,11 @@ API REST de **StayManager**, una aplicación para gestionar alojamientos y reser
 
 Permite registrarse, verificar la cuenta por email, iniciar sesión con JWT y administrar **categorías**, **propiedades** y **reservas**.
 
-- **Frontend:** repositorio `tp_final_staymanager-frontend`
-- **API desplegada:** _(completar con la URL pública)_
+- **API desplegada:** https://staymanager-api.onrender.com/api (prueba rápida: [`/api/health`](https://staymanager-api.onrender.com/api/health))
+- **Aplicación web:** https://staymanager-gc2j.onrender.com
+- **Repositorio del frontend:** https://github.com/futurarmarketing-commits/tp_final_staymanager-frontend
+
+> El backend está en el plan gratuito de Render, que suspende el servicio cuando no recibe tráfico. La primera petición después de un rato puede tardar alrededor de un minuto.
 
 ## Tecnologías
 
@@ -248,7 +251,7 @@ Reglas de negocio:
 
 La colección está en `docs/StayManager.postman_collection.json`.
 
-1. Importala en Postman y, en las variables de la colección, revisá que `baseUrl` apunte a tu API (por defecto `http://localhost:3000/api`).
+1. Importala en Postman y, en las variables de la colección, revisá que `baseUrl` apunte a la API: `http://localhost:3000/api` en local o `https://staymanager-api.onrender.com/api` para la versión desplegada.
 2. Ejecutá **Login**: el token se guarda solo en la variable `token` y se usa en todas las rutas protegidas.
 3. Al crear una categoría, una propiedad o una reserva, su ID se guarda en `categoryId`, `propertyId` o `reservationId` para usarlo en los demás requests.
 
@@ -256,11 +259,13 @@ Para verificar una cuenta, copiá el token del enlace que llega por email en la 
 
 ## Despliegue
 
-Ejemplo con [Render](https://render.com):
+La API está desplegada en [Render](https://render.com) como **Web Service** (plan Free):
 
-1. Crear un **Web Service** conectado a este repositorio.
+1. Crear un **Web Service** a partir de este repositorio.
 2. Build command: `npm install`. Start command: `npm start`.
 3. Cargar todas las variables de entorno de la tabla anterior. En `CORS_ORIGIN` y `FRONTEND_URL` va la URL del frontend desplegado.
 4. En MongoDB Atlas, en **Network Access**, permitir conexiones desde cualquier IP (`0.0.0.0/0`), porque el servicio no tiene una IP fija.
 
 En el plan gratuito, el servicio se suspende cuando no recibe tráfico, así que la primera petición después de un rato puede tardar alrededor de un minuto.
+
+Como el servicio se creó a partir de la URL pública del repositorio, los cambios nuevos no se despliegan solos: hay que usar **Manual Deploy → Deploy latest commit** en Render.
